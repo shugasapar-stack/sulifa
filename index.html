@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тас Қағаз Қайшы</title>  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef2f7;
+      font-family: Arial, sans-serif;
+    }
+
+    .контейнер {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .тақырып {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .ұпай-блок {
+      display: flex;
+      justify-content: space-around;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .таңдау-блок {
+      margin-bottom: 20px;
+    }
+
+    .батырма-таңдау {
+      padding: 12px 22px;
+      margin: 6px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #4682b4;
+      color: #fff;
+      transition: 0.25s;
+    }
+
+    .батырма-таңдау:hover {
+      background: #2f5f8a;
+    }
+
+    .нәтиже {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 16px 0;
+      min-height: 28px;
+    }
+
+    .қайта-бастау {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff7f50;
+      color: #fff;
+      cursor: pointer;
+      font-size: 15px;
+    }
+  </style></head>
+<body>  <div class="контейнер">
+    <div class="тақырып">Тас ✊ Қағаз ✋ Қайшы ✌️</div><div class="ұпай-блок">
+  <div>Мен: <span id="мен-ұпай">0</span></div>
+  <div>Комп: <span id="комп-ұпай">0</span></div>
+</div>
+
+<div class="таңдау-блок">
+  <button class="батырма-таңдау" data-таңдау="тас">Тас</button>
+  <button class="батырма-таңдау" data-таңдау="қағаз">Қағаз</button>
+  <button class="батырма-таңдау" data-таңдау="қайшы">Қайшы</button>
+</div>
+
+<div id="нәтиже" class="нәтиже">Таңдауыңды жаса 👇</div>
+
+<button id="қайта" class="қайта-бастау">Қайта бастау</button>
+
+  </div>  <script>
+    const менҰпай = document.getElementById('мен-ұпай');
+    const компҰпай = document.getElementById('комп-ұпай');
+    const нәтиже = document.getElementById('нәтиже');
+    const батырмалар = document.querySelectorAll('.батырма-таңдау');
+    const қайта = document.getElementById('қайта');
+
+    let мен = 0;
+    let комп = 0;
+
+    const таңдаулар = ['тас', 'қағаз', 'қайшы'];
+
+    function компТаңдау() {
+      const индекс = Math.floor(Math.random() * таңдаулар.length);
+      return таңдаулар[индекс];
+    }
+
+    function ойнау(менТаңдау) {
+      const компТ = компТаңдау();
+
+      if (менТаңдау === компТ) {
+        нәтиже.innerText = `Тең (${менТаңдау})`;
+        return;
+      }
+
+      const жеңіс =
+        (менТаңдау === 'тас' && компТ === 'қайшы') ||
+        (менТаңдау === 'қағаз' && компТ === 'тас') ||
+        (менТаңдау === 'қайшы' && компТ === 'қағаз');
+
+      if (жеңіс) {
+        мен++;
+        менҰпай.innerText = мен;
+        нәтиже.innerText = `Жеңдің ${менТаңдау} > ${компТ}`;
+      } else {
+        комп++;
+        компҰпай.innerText = комп;
+        нәтиже.innerText = `Ұтылдың ${менТаңдау} < ${компТ}`;
+      }
+    }
+
+    батырмалар.forEach(btn => {
+      btn.addEventListener('click', () => {
+        ойнау(btn.dataset.таңдау);
+      });
+    });
+
+    қайта.addEventListener('click', () => {
+      мен = 0;
+      комп = 0;
+      менҰпай.innerText = 0;
+      компҰпай.innerText = 0;
+      нәтиже.innerText = 'Таңдауыңды жаса 👇';
+    });
+  </script></body>
+</html>
